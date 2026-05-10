@@ -1,0 +1,67 @@
+{
+  "name": "agenttrail",
+  "version": "0.1.0",
+  "description": "Local-first flight recorder and incident report generator for AI agent runs.",
+  "type": "module",
+  "bin": {
+    "agenttrail": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "docs",
+    "examples"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "check": "npm run typecheck && npm test && npm run build",
+    "format:check": "prettier \"**/*.{md,json,yml,yaml,ts}\" --ignore-path .gitignore --check",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run check",
+    "agenttrail": "tsx src/cli.ts"
+  },
+  "keywords": [
+    "ai-agent",
+    "agent-observability",
+    "incident-response",
+    "audit-log",
+    "llm",
+    "security",
+    "forensics"
+  ],
+  "homepage": "https://github.com/David-Wu1119/agenttrail#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/David-Wu1119/agenttrail.git"
+  },
+  "bugs": {
+    "url": "https://github.com/David-Wu1119/agenttrail/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.18.0"
+  },
+  "packageManager": "pnpm@10.11.0",
+  "dependencies": {
+    "commander": "^14.0.2",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.3",
+    "prettier": "^3.8.3",
+    "tsup": "^8.5.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.15"
+  }
+}
